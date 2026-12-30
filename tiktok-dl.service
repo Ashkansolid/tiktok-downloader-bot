@@ -1,0 +1,17 @@
+[Unit]
+Description=TikTok Downloader Bot & Mini App
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/tiktok-dl
+ExecStart=/root/tiktok-dl/venv/bin/python -u /root/tiktok-dl/bot.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
