@@ -52,7 +52,7 @@ WEBAPP_URL = os.environ.get("WEBAPP_URL", "").rstrip("/")
 PORT = int(os.environ.get("PORT", "8080"))
 BOT_API_URL = os.environ.get("BOT_API_URL", "").rstrip("/")
 BGUTIL_URL = os.environ.get("BGUTIL_URL", "").rstrip("/")
-GFW_API_BASE = os.environ.get("GFW_API_BASE", "https://api.gfwdev.ir").rstrip("/")
+GFW_API_BASE = os.environ.get("GFW_API_BASE", "").rstrip("/")
 GFW_MEDIA_KEY = os.environ.get("GFW_MEDIA_KEY", "")
 MAX_CONCURRENT = max(1, int(os.environ.get("MAX_CONCURRENT", "15")))
 HTTP_CLIENT: aiohttp.ClientSession | None = None
@@ -391,7 +391,7 @@ async def gfw_fetch_file(url: str, dest: Path) -> Path:
 
 
 async def gfw_fetch_meta(url: str) -> dict | None:
-    """Fetch TikTok video metadata & direct URL via api.gfwdev.ir using Keep-Alive."""
+    """Fetch TikTok video metadata & direct URL via your-api-domain using Keep-Alive."""
     if not GFW_MEDIA_KEY:
         return None
     res = await gfw_get_json("/v1/media/download", {"url": url, "api_key": GFW_MEDIA_KEY})
